@@ -27,10 +27,19 @@ def is_short(video_id, link):
         return False
 
 
-try:
-    xml = urllib.request.urlopen(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}", timeout=30).read()
-except Exception as e:
-    print("Feed request failed, keeping previous data:", e)
+import time
+xml = None
+for attempt in range(6):  # YouTube's feed sometimes answers 503 for a moment: retry with a pause
+    try:
+        req = urllib.request.Request(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}",
+                                     headers={"User-Agent": "Mozilla/5.0 (site updater)"})
+        xml = urllib.request.urlopen(req, timeout=30).read()
+        break
+    except Exception as e:
+        print(f"Feed request failed (try {attempt + 1}):", e)
+        time.sleep(10 * (attempt + 1))
+if xml is None:
+    print("Feed unavailable, keeping previous data")
     sys.exit(0)
 
 videos = []

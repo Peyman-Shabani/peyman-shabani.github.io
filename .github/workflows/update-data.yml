@@ -20,8 +20,9 @@ jobs:
       - run: python scripts/update_videos.py
       - name: Update citations (once a day, or when run by hand)
         if: github.event_name != 'schedule' || github.event.schedule == '17 9 * * *'
+        continue-on-error: true
         run: |
-          pip install scholarly
+          pip install scholarly "bibtexparser<2"
           python scripts/update_citations.py
       - name: Commit changes
         run: |
