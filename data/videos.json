@@ -1,1 +1,96 @@
-{"channel":"UCWmJpiDR4WdlNim0WPIBb4g","updated":null,"videos":[]}
+{
+ "channel": "UCWmJpiDR4WdlNim0WPIBb4g",
+ "updated": "2026-12-20T06:04:39.408253Z",
+ "videos": [
+  {
+   "id": "2qNnj2SaoiY",
+   "title": "Graph Neural Networks (GNNs) in PyTorch",
+   "published": "2026-12-18T14:00:33+00:00",
+   "short": false
+  },
+  {
+   "id": "aEag-XbDjGM",
+   "title": "Gaussian Process Regression (GPR) - Part 2",
+   "published": "2026-12-17T14:29:06+00:00",
+   "short": true
+  },
+  {
+   "id": "_WlquWalkSA",
+   "title": "L1 vs L2 Regularization: Three Examples in PyTorch",
+   "published": "2026-12-16T06:45:04+00:00",
+   "short": false
+  },
+  {
+   "id": "PYb9FB6EEJg",
+   "title": "Generative Adversarial Networks (GANs) from Scratch in PyTorch",
+   "published": "2026-12-15T06:15:05+00:00",
+   "short": false
+  },
+  {
+   "id": "Zp-R7NBXE2c",
+   "title": "Gaussian Process Regression (GPR) - Part 1",
+   "published": "2026-12-13T16:00:32+00:00",
+   "short": true
+  },
+  {
+   "id": "OcKrVmKFYPw",
+   "title": "Generative Adversarial Networks (GAN) Explained Simply",
+   "published": "2026-12-12T16:00:07+00:00",
+   "short": true
+  },
+  {
+   "id": "Yt8tgcytiY4",
+   "title": "How a Graph Neural Network Learns from Connections",
+   "published": "2026-12-11T20:00:30+00:00",
+   "short": true
+  },
+  {
+   "id": "jBhx_g_pxzM",
+   "title": "Transfer Learning Explained",
+   "published": "2026-12-10T20:15:09+00:00",
+   "short": true
+  },
+  {
+   "id": "ivhOoIdftJ4",
+   "title": "Physics-Informed Neural Networks (PINNs)",
+   "published": "2026-12-09T21:00:08+00:00",
+   "short": true
+  },
+  {
+   "id": "sOdlUJn4kBM",
+   "title": "Hyperparameter Optimization: Optuna Automatic Tuning",
+   "published": "2026-12-08T21:30:10+00:00",
+   "short": true
+  },
+  {
+   "id": "6Ixj-A6xsSY",
+   "title": "Hyperparameter Optimization: Grid, Random, and Smart Search",
+   "published": "2026-12-07T18:40:46+00:00",
+   "short": true
+  },
+  {
+   "id": "OiHGoQJ2wtw",
+   "title": "Generalization and Occam's Razor in Machine Learning",
+   "published": "2026-12-06T17:17:33+00:00",
+   "short": true
+  },
+  {
+   "id": "D-5QVvwfyt4",
+   "title": "L1 and L2 Regularization Explained",
+   "published": "2026-12-05T20:54:27+00:00",
+   "short": true
+  },
+  {
+   "id": "azlGdbnIhBU",
+   "title": "Adam and AdamW Optimizers Explained",
+   "published": "2026-12-04T21:35:37+00:00",
+   "short": true
+  },
+  {
+   "id": "9Phm5Ten74w",
+   "title": "Stochastic Gradient Descent (SGD) Explained from Scratch",
+   "published": "2026-12-04T20:27:01+00:00",
+   "short": true
+  }
+ ]
+}
