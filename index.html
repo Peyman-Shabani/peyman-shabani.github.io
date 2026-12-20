@@ -155,6 +155,16 @@ nav>a:hover,.dd>button:hover,.dd.open>button{color:#fff;background:#1d2e25}
 .videos{background:var(--panel)}
 .videos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,64px);align-items:center}
 .videos .sh{margin-bottom:0}
+#shorts{grid-column:1/-1}
+.videos .yt>.vid:first-child:nth-last-child(2n+1){grid-column:1/-1}
+@media(max-width:560px){.short{width:150px}}
+.shh{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}.shh h3{font-size:22px}
+.shnav{display:flex;gap:8px}.shnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}.shnav button:hover{border-color:var(--acc);color:var(--acc)}
+.shrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.short{flex:none;width:170px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;background:#0f1a15;scroll-snap-align:start;text-decoration:none;color:#fff}
+.short img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.short b{position:absolute;left:0;right:0;bottom:0;padding:40px 12px 12px;font:600 13.5px/1.3 Inter,sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.short:hover{outline:2px solid var(--acc);outline-offset:2px}
 .videos .yt{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){.videos .wrap{grid-template-columns:1fr}}
 .yt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -182,6 +192,7 @@ nav>a:hover,.dd>button:hover,.dd.open>button{color:#fff;background:#1d2e25}
    <div><h2>CompVT on YouTube</h2><p>Tutorials on machine learning, composite virtual testing, and finite element analysis.</p><a class="btn ytbtn" style="margin-top:18px" href="https://www.youtube.com/@CompVT">youtube.com/@CompVT</a></div>
   </div>
   <div id="yt"></div>
+  <div id="shorts"></div>
  </div>
 </section>
 
@@ -436,16 +447,25 @@ fetch('data/citations.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
  stats();draw();
 }).catch(()=>{});
 
-// YouTube: data/videos.json is refreshed daily from the channel feed by a GitHub Action
+// YouTube: data/videos.json is refreshed 4 times a day from the channel feed by a GitHub Action
 const CH='UCWmJpiDR4WdlNim0WPIBb4g';
 const LIVE=/(^|\.)github\.io$/.test(location.hostname);
 const preview=()=>{$('yt').innerHTML=`<a class="ytprev" href="https://www.youtube.com/@CompVT/videos"><span class="play"></span><b>Latest CompVT videos</b><span>Your newest uploads play here on the live site. This preview can't load YouTube, so open the channel instead.</span><em>Watch on YouTube →</em></a>`};
 const fallback=()=>{if(!LIVE)return preview();$('yt').innerHTML=`<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UU${CH.slice(2)}" title="Latest CompVT videos" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="ytnote">This player always shows the channel's newest uploads. <a href="https://www.youtube.com/@CompVT/videos">See all videos on YouTube</a>.</p>`};
 fetch('data/videos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{
- const v=(d&&d.videos||[]).slice(0,6);
- if(!v.length)return fallback();
+ const all=(d&&d.videos)||[];
+ if(!all.length)return fallback();
  const dt=s=>{const x=new Date(s);return isNaN(x)?'':x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})};
- $('yt').innerHTML=`<div class="yt">${v.map(x=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}"><div class="th"><img src="https://i.ytimg.com/vi/${encodeURIComponent(x.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><div class="t"><b>${esc(x.title)}</b><small>${dt(x.published)}</small></div></a>`).join('')}</div>`;
+ const th=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+ const long=all.filter(x=>!x.short).slice(0,4),sh=all.filter(x=>x.short).slice(0,15);
+ if(long.length)$('yt').innerHTML=`<div class="yt">${long.map(x=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}"><div class="th"><img src="${th(x.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><div class="t"><b>${esc(x.title)}</b><small>${dt(x.published)}</small></div></a>`).join('')}</div>`;
+ else fallback();
+ if(sh.length){
+  $('shorts').innerHTML=`<div class="shh"><h3>Shorts</h3><div class="shnav"><button type="button" id="shp" aria-label="Previous Shorts">‹</button><button type="button" id="shn" aria-label="Next Shorts">›</button></div></div><div class="shrow" id="shrow">${sh.map(x=>`<a class="short" href="https://www.youtube.com/shorts/${encodeURIComponent(x.id)}"><img src="${th(x.id)}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(x.title)}</b></a>`).join('')}</div>`;
+  const row=$('shrow'),go=k=>row.scrollBy({left:k*row.clientWidth*0.8,behavior:'smooth'});
+  $('shp').onclick=()=>go(-1);$('shn').onclick=()=>go(1);
+  row.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+ }
 }).catch(fallback);
 
 // nav
