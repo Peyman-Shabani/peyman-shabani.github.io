@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light;--bg:#ffffff;--panel:#f4f6fb;--panel2:#e9edf7;--line:#d5dbea;--ink:#000;--mute:#333;--blue:#3b4fd8;--teal:#138a90;--yel:#c08a00;--red:#d83a20;--pass:#dff3f3;--fail:#fde2dc}
+:root{color-scheme:light;--bg:#ffffff;--panel:#f7f5fb;--panel2:#eee8f7;--line:#ddd3ec;--ink:#13231f;--mute:#3a4642;--blue:#562498;--teal:#2a7a5c;--yel:#dda400;--gold:#f7b705;--red:#d83a20;--pass:#e2f2ea;--fail:#fde2dc}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -23,12 +23,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 </style>
 </head>
 <body>
-<style>.sitebar{background:#0c0d10;color:#c4c8cf;font:500 14px "Red Hat Text",system-ui,sans-serif}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap}.sitebar a{color:#fff;text-decoration:none;padding:10px 0}.sitebar a:hover{text-decoration:underline}</style>
+<style>.sitebar{background:#0f1a15;color:#c9d3cd;font:500 14px "Red Hat Text",system-ui,sans-serif}.sitebar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;flex-wrap:wrap}.sitebar a{color:#fff;text-decoration:none;padding:10px 0}.sitebar a:hover{text-decoration:underline}</style>
 <div class="sitebar"><div class="wrap"><a href="../../">← Peyman Shabani</a><a href="../../#software">All tools</a></div></div>
 
 
 <style>
-header{padding:22px 0 10px}
+header{padding:22px 0 14px;border-bottom:4px solid var(--gold);margin-bottom:10px}
 header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
 header h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.01em}
 header p{margin:0;color:var(--mute);font-size:15px}
@@ -41,8 +41,8 @@ header p{margin:0;color:var(--mute);font-size:15px}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
 .hb{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .hb:hover{border-color:var(--mute)}
-.hb.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
-dialog#theory{width:min(900px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(11,20,51,.25)}
+.hb.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+dialog#theory{width:min(900px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(19,35,31,.25)}
 dialog#theory::backdrop{background:rgba(11,20,51,.45)}
 .th-top{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .th-top h2{font-size:22px;font-weight:800}
@@ -158,8 +158,8 @@ textarea{resize:vertical;min-height:86px;line-height:1.45}
 .plies{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
 .ply{width:22px;height:22px;border-radius:4px;background:#fff;border:1px solid var(--line);position:relative;overflow:hidden}
 .ply i{position:absolute;left:50%;top:50%;width:30px;height:2px;margin:-1px 0 0 -15px;border-radius:1px}
-.tsai{margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--panel2);display:flex;justify-content:space-between;align-items:center;gap:10px}.tsai span{white-space:nowrap;font-size:14px}
-.tsai strong{white-space:nowrap;font-family:"Red Hat Display",system-ui,sans-serif;font-size:20px;font-weight:800}
+.tsai{margin-top:10px;padding:8px 14px;border-radius:12px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}.tsai span{white-space:nowrap;font-size:14px}
+.tsai .muted{color:#cfd8d4}.tsai strong{color:var(--gold);white-space:nowrap;font-family:"Red Hat Display",system-ui,sans-serif;font-size:20px;font-weight:800}
 </style>
 <main class="wrap">
 <section class="top">
@@ -189,7 +189,7 @@ textarea{resize:vertical;min-height:86px;line-height:1.45}
 @media(max-width:700px){.vis{grid-template-columns:minmax(0,1fr)}}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
 .seg button{border:0;background:none;padding:8px 14px;min-height:38px;border-radius:9px;cursor:pointer;color:var(--mute);font-weight:500}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--gold)}
 .plotbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.plotbar .msg{font-size:14px}
 #plot{width:100%;display:block;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .res{display:grid;gap:10px}
@@ -281,7 +281,7 @@ section.blk{padding-block:8px 20px}
 <style>
 .rep{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:600}
-.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri{background:var(--blue);color:#fff;border-color:var(--blue)}
 pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.45;max-height:480px;overflow:auto}
 .repdlg{width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 32px);padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}
 .repdlg::backdrop{background:rgba(11,20,51,.45)}
@@ -309,7 +309,7 @@ const MATS=[
  {n:"AS4/H3501",Ex:138,Ey:8.96,Es:7.10,vx:.30,t:.125},
  {n:"T700/2510",Ex:126,Ey:8.40,Es:4.20,vx:.31,t:.152}];
 const SEQS=[{k:1,n:"Staggered 1",s:"φ/−ψ/−φ/ψ",f:(p,q)=>[p,-q,-p,q]},{k:2,n:"Staggered 2",s:"φ/ψ/−φ/−ψ",f:(p,q)=>[p,q,-p,-q]},{k:3,n:"Staggered 3",s:"φ/−ψ/ψ/−φ",f:(p,q)=>[p,-q,q,-p]},{k:4,n:"Paired",s:"φ/−φ/ψ/−ψ",f:(p,q)=>[p,-p,q,-q]}];
-const TABS={a:{name:"similar [A*]",c:"var(--yel)",hex:"#c08a00"},d:{name:"similar [D*]",c:"var(--teal)",hex:"#138a90"},m:{name:"similar [A*] and [D*]",c:"var(--blue)",hex:"#3b4fd8"}};
+const TABS={a:{name:"similar [A*]",c:"var(--yel)",hex:"#dda400"},d:{name:"similar [D*]",c:"var(--teal)",hex:"#2a7a5c"},m:{name:"similar [A*] and [D*]",c:"var(--blue)",hex:"#562498"}};
 const $=id=>document.getElementById(id);
 const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
 
@@ -363,7 +363,7 @@ const fx=(v,d=2)=>{const s=v.toFixed(d);return /^-0\.?0*$/.test(s)?s.slice(1):s}
 const grid=(M,f)=>`<div class="m">${M.flat().map(v=>f(v)).join("")}</div>`;
 function valGrid(M,scale,ref){return grid(M,v=>{const x=v*scale,z=Math.abs(v)<ref;return `<span class="${z?"z":""}">${fx(z?0:x)}</span>`})}
 const box=(t,u,body)=>`<div class="mx"><h3>${t}<small>${u}</small></h3>${body}</div>`;
-function plyTiles(th){return th.map(a=>{const c=Math.abs(((a%180)+180)%180-90)<1e-6?"#3b4fd8":Math.abs(a)%180<1e-6?"#d83a20":a>0?"#c08a00":"#138a90";return `<div class="ply" title="${fx(a,1)}°"><i style="background:${c};transform:rotate(${-a}deg)"></i></div>`}).join("")}
+function plyTiles(th){return th.map(a=>{const c=Math.abs(((a%180)+180)%180-90)<1e-6?"#562498":Math.abs(a)%180<1e-6?"#d83a20":a>0?"#dda400":"#2a7a5c";return `<div class="ply" title="${fx(a,1)}°"><i style="background:${c};transform:rotate(${-a}deg)"></i></div>`}).join("")}
 const ang=(r)=>`<span class="sym">ψ:</span> ${fx(Math.round(2*r.psi)/2,1)}°, <span class="sym">φ:</span> ${fx(Math.round(2*r.phi)/2,1)}°${r.out?'<span class="badge b-out">Outside DD range</span>':""}`;
 
 // ---------- state ----------
@@ -432,11 +432,11 @@ function plotMarkup(W){
   const X=x=>pad.l+(x+1)/2*iw,Y=y=>pad.t+(1-(y+1)/2)*ih;
   const curve=(f,a,b)=>{let d="";for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;d+=(i?"L":"M")+X(x).toFixed(1)+","+Y(f(x)).toFixed(1)}return d};
   let g="";
-  for(let i=-1;i<=1.001;i+=.5){g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pad.t}" y2="${pad.t+ih}" stroke="#d5dbea"/><line y1="${Y(i)}" y2="${Y(i)}" x1="${pad.l}" x2="${pad.l+iw}" stroke="#d5dbea"/>`;
+  for(let i=-1;i<=1.001;i+=.5){g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${pad.t}" y2="${pad.t+ih}" stroke="#ddd3ec"/><line y1="${Y(i)}" y2="${Y(i)}" x1="${pad.l}" x2="${pad.l+iw}" stroke="#ddd3ec"/>`;
     g+=`<text x="${X(i)}" y="${pad.t+ih+18}" fill="#333" font-size="12" text-anchor="middle">${i}</text><text x="${pad.l-8}" y="${Y(i)+4}" fill="#333" font-size="12" text-anchor="end">${i}</text>`}
   const outer=curve(x=>2*x*x-1,-1,1);
   g+=`<path d="${outer}${curve(x=>(2*x-1)**2,1,0).replace(/^M/,'L')}${curve(x=>(2*x+1)**2,0,-1).replace(/^M/,'L')}Z" fill="rgba(76,175,80,.18)"/>`;
-  g+=`<path d="${outer}" fill="none" stroke="#000" stroke-width="2"/><path d="${curve(x=>(2*x+1)**2,-1,0)}" fill="none" stroke="#000" stroke-width="1.5"/><path d="${curve(x=>(2*x-1)**2,0,1)}" fill="none" stroke="#000" stroke-width="1.5"/>`;
+  g+=`<path d="${outer}" fill="none" stroke="#13231f" stroke-width="2"/><path d="${curve(x=>(2*x+1)**2,-1,0)}" fill="none" stroke="#13231f" stroke-width="1.5"/><path d="${curve(x=>(2*x-1)**2,0,1)}" fill="none" stroke="#13231f" stroke-width="1.5"/>`;
   const f=plotMode==="in"?"A":"D";
   g+=`<text x="${pad.l+iw/2}" y="${H-6}" fill="#000" font-size="13" text-anchor="middle">V*${f}1</text><text transform="translate(13 ${pad.t+ih/2}) rotate(-90)" fill="#000" font-size="13" text-anchor="middle">V*${f}2</text>`;
   if(S){
@@ -529,7 +529,7 @@ function saveReport(msg){
 }
 async function savePlot(){
   const msg=$("plotMsg"),W=600,top=44,leg=S?118:20,H=W+top+leg,inp=plotMode==="in";
-  const items=[["x","#d83a20","Given quad laminate"],["o","#c08a00","Equivalent DD with similar [A*]"],["o","#138a90","Equivalent DD with similar [D*]"],["o","#3b4fd8","Equivalent DD with similar [A*] and [D*]"]];
+  const items=[["x","#d83a20","Given quad laminate"],["o","#dda400","Equivalent DD with similar [A*]"],["o","#2a7a5c","Equivalent DD with similar [D*]"],["o","#562498","Equivalent DD with similar [A*] and [D*]"]];
   const legend=S?items.map(([t,c,l],i)=>{const y=W+top+18+i*25,x=170;return (t==="x"?`<path d="M${x-6},${y-6}L${x+6},${y+6}M${x+6},${y-6}L${x-6},${y+6}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`:`<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="${c}" stroke-width="2.5"/>`)+`<text x="${x+18}" y="${y+5}" font-size="14" fill="#000">${l}</text>`}).join(""):"";
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial, Helvetica, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><text x="${W/2}" y="28" font-size="18" font-weight="700" text-anchor="middle" fill="#000">Double-Double design range (${inp?"in-plane":"flexural"})</text><g transform="translate(0 ${top})">${plotMarkup(W)}</g>${legend}</svg>`;
   try{
