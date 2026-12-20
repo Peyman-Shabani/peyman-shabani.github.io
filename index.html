@@ -156,6 +156,8 @@ nav>a:hover,.dd>button:hover,.dd.open>button{color:#fff;background:#1d2e25}
 .videos .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(28px,5vw,64px);align-items:center}
 .videos .sh{margin-bottom:0}
 #shorts{margin-top:22px}
+.lvrow{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.lvrow .vid{flex:none;width:calc((100% - 16px)/2);scroll-snap-align:start}
 .shh{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.shh h3{font-size:18px}
 .shnav{display:flex;gap:8px}.shnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}.shnav button:hover{border-color:var(--acc);color:var(--acc)}
 .shrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
@@ -455,9 +457,11 @@ fetch('data/videos.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=
  if(!all.length)return fallback();
  const dt=s=>{const x=new Date(s);return isNaN(x)?'':x.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'})};
  const th=id=>`https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
- const long=all.filter(x=>!x.short).slice(0,2),sh=all.filter(x=>x.short).slice(0,15);
- if(long.length)$('yt').innerHTML=`<div class="yt">${long.map(x=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}"><div class="th"><img src="${th(x.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div><div class="t"><b>${esc(x.title)}</b><small>${dt(x.published)}</small></div></a>`).join('')}</div>`;
+ const long=all.filter(x=>!x.short),sh=all.filter(x=>x.short).slice(0,15);
+ if(long.length)$('yt').innerHTML=`<div class="shh"><h3>Videos</h3><div class="shnav"><button type="button" id="lvp" aria-label="Previous videos">‹</button><button type="button" id="lvn" aria-label="Next videos">›</button></div></div><div class="yt lvrow" id="lvrow">${long.map(x=>`<a class="vid" href="https://www.youtube.com/watch?v=${encodeURIComponent(x.id)}" aria-label="${esc(x.title)}" title="${esc(x.title)}"><div class="th"><img src="${th(x.id)}" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></div></a>`).join('')}</div>`;
  else fallback();
+ const nav=(r,p,n)=>{const row=$(r),go=k=>row.scrollBy({left:k*row.clientWidth*0.8,behavior:'smooth'});$(p).onclick=()=>go(-1);$(n).onclick=()=>go(1);row.tabIndex=0;row.addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)})};
+ if(long.length)nav('lvrow','lvp','lvn');
  if(sh.length){
   $('shorts').innerHTML=`<div class="shh"><h3>Shorts</h3><div class="shnav"><button type="button" id="shp" aria-label="Previous Shorts">‹</button><button type="button" id="shn" aria-label="Next Shorts">›</button></div></div><div class="shrow" id="shrow">${sh.map(x=>`<a class="short" href="https://www.youtube.com/shorts/${encodeURIComponent(x.id)}"><img src="${th(x.id)}" alt="" loading="lazy" onerror="this.remove()"><b>${esc(x.title)}</b></a>`).join('')}</div>`;
   const row=$('shrow'),go=k=>row.scrollBy({left:k*row.clientWidth*0.8,behavior:'smooth'});
