@@ -1,0 +1,20 @@
+{
+ "source": "publication list",
+ "updated": "27 Nov 2026",
+ "total": null,
+ "hindex": null,
+ "papers": {
+  "Progressive fatigue failure analysis of open-hole composite laminates: High-fidelity simulations and an experimental study": 2,
+  "Effects of impactor geometry and multiple impacts on low-velocity impact response and residual compressive strength of fiber-reinforced composite laminates": 38,
+  "Low-velocity impact (LVI) and compression after impact (CAI) of Double-Double composite laminates": 57,
+  "Enhanced LaRC05 failure criteria for investigating low-velocity impact on fiber-reinforced composites: an experimental and computational study": 44,
+  "Compression after impact (CAI) failure mechanisms and damage evolution in large composite laminates: High-fidelity simulation and experimental study": 51,
+  "High-fidelity simulation of low-velocity impact damage in fiber-reinforced composite laminates using continuum and discrete damage modeling techniques": 53,
+  "Fatigue life prediction of high-speed composite craft under slamming loads using progressive fatigue damage modeling technique": 21,
+  "Characterization of the Microstructure and Surface Roughness Effects on Fatigue Life Using the Tanaka–Mura–Wu Model": 11,
+  "Very high cycle and gigacycle fatigue of fiber-reinforced composites: A review on experimental approaches and fatigue damage mechanisms": 117,
+  "A novel model to simulate the formation and healing of cracks in self-healing cross-ply composites under flexural loading": 20,
+  "Effect of the conversion degree and multiple healing on the healing efficiency of a thermally reversible self-healing polymer": 13,
+  "Life prediction of a notched composite ring using progressive fatigue damage models": 71
+ }
+}
