@@ -85,8 +85,6 @@ nav>a:hover,.dd>button:hover,.dd.open>button{color:#fff;background:#1d2e25}
 .social a:hover{color:#fff;border-color:#f0b400}
 .social a{display:inline-flex;align-items:center;gap:8px}
 .social svg{width:16px;height:16px;flex:none;display:block}
-.social a.yt{background:#ff0033;border-color:#ff0033;color:#fff}.social a.yt:hover{background:#e0002c;border-color:#e0002c}
-.social a.yt svg rect{fill:#fff}.social a.yt svg path{fill:#ff0033}
 .card{background:linear-gradient(160deg,#1a2a22,#111c17);border:1px solid #2a3e33;border-radius:24px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .portrait{aspect-ratio:4/4.3;border-radius:16px;background:linear-gradient(140deg,#4e1e90,#7b45c9 60%,#f0b400);position:relative;overflow:hidden;display:grid;place-items:center;font:800 clamp(64px,9vw,110px) Manrope,sans-serif;color:rgba(255,255,255,.9)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -335,7 +333,7 @@ const LINKS=[["Google Scholar","Citations","https://scholar.google.com/citations
 $('links').innerHTML=LINKS.map(([n,s,u])=>`<a href="${u}">${n}<small>${s}</small></a>`).join('');
 const T=(bg,txt,shape='rect',fs=8)=>(shape=='rect'?`<rect width="16" height="16" rx="3" fill="${bg}"/>`:`<circle cx="8" cy="8" r="8" fill="${bg}"/>`)+`<text x="8" y="11" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="${fs}" fill="#fff">${txt}</text>`;
 const ICON={"Google Scholar":'<path d="M8 1L0 6.2l8 5.2 8-5.2z" fill="#4285F4"/><path d="M3.2 9.4V12c0 1.6 2.2 3 4.8 3s4.8-1.4 4.8-3V9.4L8 12.5z" fill="#4285F4"/>',"ORCID":T('#A6CE39','iD','c',7.5),"ResearchGate":T('#00CCBB','RG','rect',7),"Scopus":T('#E9711C','S','c',9.5),"LinkedIn":T('#0A66C2','in','rect',9),"YouTube":'<rect y="2.5" width="16" height="11" rx="3" fill="#FF0000"/><path d="M6.4 5.4v5.2L10.8 8z" fill="#fff"/>'};
-$('social').innerHTML=LINKS.map(([n,,u])=>`<a href="${u}"${n=='YouTube'?' class="yt"':''}><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[n]||''}</svg>${n}</a>`).join('');
+$('social').innerHTML=LINKS.map(([n,,u])=>`<a href="${u}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[n]||''}</svg>${n}</a>`).join('');
 
 $('tags').innerHTML=["Composite materials","Computational mechanics","Finite element analysis","Fatigue and fracture","Virtual testing","Machine learning"].map(t=>`<span>${t}</span>`).join('');
 const tl=a=>a.map(([y,b,s,e])=>`<li><span class="y">${y}</span><div><b>${b}</b><span>${s}</span>${e?`<em>${e}</em>`:''}</div></li>`).join('');
