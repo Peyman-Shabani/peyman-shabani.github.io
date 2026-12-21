@@ -1,7 +1,19 @@
 {
  "channel": "UCWmJpiDR4WdlNim0WPIBb4g",
- "updated": "2026-12-20T19:20:07.235200Z",
+ "updated": "2026-12-21T00:23:53.353118Z",
  "videos": [
+  {
+   "id": "_yXXjERxjLM",
+   "title": "Dropout Explained: Switch Off Random Neurons",
+   "published": "2026-12-20T20:38:19+00:00",
+   "short": true
+  },
+  {
+   "id": "q-JfagZlIbM",
+   "title": "Dropout from Scratch in PyTorch: When It Helps and When It Hurts",
+   "published": "2026-12-20T20:37:25+00:00",
+   "short": false
+  },
   {
    "id": "2qNnj2SaoiY",
    "title": "Graph Neural Networks (GNNs) in PyTorch",
@@ -78,18 +90,6 @@
    "id": "D-5QVvwfyt4",
    "title": "L1 and L2 Regularization Explained",
    "published": "2026-12-05T20:54:27+00:00",
-   "short": true
-  },
-  {
-   "id": "azlGdbnIhBU",
-   "title": "Adam and AdamW Optimizers Explained",
-   "published": "2026-12-04T21:35:37+00:00",
-   "short": true
-  },
-  {
-   "id": "9Phm5Ten74w",
-   "title": "Stochastic Gradient Descent (SGD) Explained from Scratch",
-   "published": "2026-12-04T20:27:01+00:00",
    "short": true
   }
  ]
