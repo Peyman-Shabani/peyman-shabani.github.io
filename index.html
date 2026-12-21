@@ -251,9 +251,9 @@ select,#q{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border:1px s
 .au{color:var(--mute);font-size:15px;margin:6px 0 0}.au b{color:var(--ink);font-weight:600}
 .ve{font-size:15px;margin:2px 0 0}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.cw{display:flex;align-items:flex-end;gap:6px;align-self:start}
-.pl{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:6px;padding:4px 6px}.pl img{display:block;width:auto;height:13px}.pl-elsevier img{height:42px}.pl-mdpi img{height:18px}.pl-wiley img{height:10.5px}.pl-springer img{height:14.5px}
-@media(max-width:640px){.cw{flex-direction:column-reverse;align-items:center;gap:6px}.pl-elsevier img{height:30px}}
+.pl{display:inline-flex;align-items:center;height:28px;padding:3px 11px;border-radius:99px;background:var(--panel)}.pl img{display:block;width:auto;height:16px}.pl-elsevier img{height:22px}.pl-mdpi img{height:16px}.pl-wiley img{height:11px}.pl-springer img{height:15px}
+:root[data-theme=dark] .pl img{filter:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pl img{filter:invert(1) hue-rotate(180deg)}}
 .badges{align-items:center}
 .bd{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
 .bd.awd{background:#fff3d6;color:#7a5200}
@@ -415,7 +415,7 @@ const P=[
 // Publisher logos shown before the year (images/publishers/<name>.png)
 const PUBS={elsevier:['International Journal of Fatigue','Composites Part B: Engineering','Composite Structures','Aerospace Science and Technology','Engineering Failure Analysis','Progress in Materials Science'],mdpi:['Applied Sciences'],wiley:['Polymers for Advanced Technologies']};
 const PUBNAME={elsevier:'Elsevier',mdpi:'MDPI',wiley:'Wiley',springer:'Springer'};
-const pubLogo=p=>{let k=p.t=='b'?'springer':Object.keys(PUBS).find(k=>PUBS[k].some(j=>p.ve.startsWith(j)));return k?`<span class="pl pl-${k}"><img src="images/publishers/${k}.png" alt="${PUBNAME[k]}" title="${PUBNAME[k]}" loading="lazy"></span>`:''};
+const pubLogo=p=>{let k=p.t=='b'?'springer':Object.keys(PUBS).find(k=>PUBS[k].some(j=>p.ve.startsWith(j)));return k?`<span class="pl pl-${k}"><img src="images/publishers/${k=='elsevier'?'elsevier-h':k}.png" alt="${PUBNAME[k]}" title="${PUBNAME[k]}" loading="lazy"></span>`:''};
 // Journal covers: add more as images/covers/<journal-name>.jpg and list them here
 const COV=Object.fromEntries(["International Journal of Fatigue", "Composite Structures", "Composites Part B: Engineering", "Aerospace Science and Technology", "Engineering Failure Analysis", "Applied Sciences", "Progress in Materials Science", "Polymers for Advanced Technologies"].map(n=>[n,'images/covers/'+n.toLowerCase().replace(/[^a-z]+/g,'-')+'.jpg']));
 const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,60);
@@ -440,7 +440,7 @@ function draw(){
   const jn=p.t=='b'?'Multifunctional Epoxy Resins':p.ve.split(/,| \d/)[0].trim(),cf=p.t=='b'?'images/covers/multifunctional-epoxy-resins.jpg':COV[jn];
   const cov=p.t=='j'||p.t=='b'?`<a class="cov${cf?' i':''}" href="${esc(p.u)}" aria-label="${esc(jn)}">${cf?`<img src="${cf}" alt="" loading="lazy" onerror="this.parentNode.textContent=this.parentNode.getAttribute('aria-label')">`:esc(jn)}</a>`:'';
   const met=(p.t=='j'?`<span class="bd">Impact factor ${esc(p.f)}</span>`:'')+(p.t!='r'&&(p.t=='j'||p.c)?`<span class="bd">${esc(p.c)} citation${p.c==1?'':'s'}</span>`:'');
-  return hd+`<li class="pub"><div><h3>${ti}</h3><p class="au">${esc(p.au).replace('P. Shabani','<b>P. Shabani</b>')}</p><p class="ve">${esc(p.ve)}</p><div class="badges"><span class="bd">${p.y}</span><span class="bd">${lab}</span>${met}${p.n?`<span class="bd">${esc(p.n)}</span>`:''}${p.aw?`<span class="bd awd">${esc(p.aw)}</span>`:''}</div></div>${cov?`<div class="cw">${pubLogo(p)}${cov}</div>`:''}</li>`}).join(''):'<li class="none">No publications match that search.</li>';
+  return hd+`<li class="pub"><div><h3>${ti}</h3><p class="au">${esc(p.au).replace('P. Shabani','<b>P. Shabani</b>')}</p><p class="ve">${esc(p.ve)}</p><div class="badges">${pubLogo(p)}<span class="bd">${p.y}</span><span class="bd">${lab}</span>${met}${p.n?`<span class="bd">${esc(p.n)}</span>`:''}${p.aw?`<span class="bd awd">${esc(p.aw)}</span>`:''}</div></div>${cov}</li>`}).join(''):'<li class="none">No publications match that search.</li>';
 }
 document.querySelectorAll('#types button').forEach(b=>b.addEventListener('click',()=>{t=b.dataset.t;document.querySelectorAll('#types button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 $('q').addEventListener('input',draw);$('sort').addEventListener('change',draw);
