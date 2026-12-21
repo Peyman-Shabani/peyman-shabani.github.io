@@ -253,6 +253,7 @@ select,#q{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border:1px s
 :root[data-theme=dark] .pl img{filter:invert(1) hue-rotate(180deg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pl img{filter:invert(1) hue-rotate(180deg)}}
 .badges{align-items:center}
+.dlb{background:var(--acc)!important;color:var(--bg)!important;text-decoration:none}.dlb:hover{opacity:.88}
 .bd{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
 .bd.awd{background:#fff3d6;color:#7a5200}
 .met{display:flex;gap:8px;align-items:start}
@@ -415,6 +416,9 @@ const P=[
 const PUBS={elsevier:['International Journal of Fatigue','Composites Part B: Engineering','Composite Structures','Aerospace Science and Technology','Engineering Failure Analysis','Progress in Materials Science'],mdpi:['Applied Sciences'],wiley:['Polymers for Advanced Technologies']};
 const PUBNAME={elsevier:'Elsevier',mdpi:'MDPI',wiley:'Wiley',springer:'Springer'};
 const pubLogo=p=>{let k=p.t=='b'?'springer':Object.keys(PUBS).find(k=>PUBS[k].some(j=>p.ve.startsWith(j)));return k?`<span class="pl pl-${k}"><img src="images/publishers/${k=='elsevier'?'elsevier-h':k}.png" alt="${PUBNAME[k]}" title="${PUBNAME[k]}" loading="lazy"></span>`:''};
+// Open-access downloads (checked against OpenAlex, Dec 2026). Key: part of the paper's link; value: free copy
+const OA={'j.ijfatigue.2026.109531':'https://doi.org/10.1016/j.ijfatigue.2026.109531','j.compositesb.2025.112575':'https://doi.org/10.1016/j.compositesb.2025.112575','j.compstruct.2024.118615':'https://doi.org/10.1016/j.compstruct.2024.118615','j.ast.2024.109554':'https://doi.org/10.1016/j.ast.2024.109554','j.compstruct.2024.118143':'https://doi.org/10.1016/j.compstruct.2024.118143','app11219955':'https://www.mdpi.com/2076-3417/11/21/9955/pdf','scholaris.ca':'https://doi.org/10.6084/m9.figshare.31462648'};
+const dl=p=>{const k=Object.keys(OA).find(k=>(p.u||'').includes(k));const u=k?OA[k]:(p.t=='c'&&/\.pdf$|icaf\.aero/i.test(p.u||'')?p.u:'');return u?`<a class="bd dlb" href="${esc(u)}" aria-label="Download the full text (free)">↓ Download</a>`:''};
 // Journal covers: add more as images/covers/<journal-name>.jpg and list them here
 const COV=Object.fromEntries(["International Journal of Fatigue", "Composite Structures", "Composites Part B: Engineering", "Aerospace Science and Technology", "Engineering Failure Analysis", "Applied Sciences", "Progress in Materials Science", "Polymers for Advanced Technologies"].map(n=>[n,'images/covers/'+n.toLowerCase().replace(/[^a-z]+/g,'-')+'.jpg']));
 const key=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,60);
@@ -439,7 +443,7 @@ function draw(){
   const jn=p.t=='b'?'Multifunctional Epoxy Resins':p.ve.split(/,| \d/)[0].trim(),cf=p.t=='b'?'images/covers/multifunctional-epoxy-resins.jpg':COV[jn];
   const cov=p.t=='j'||p.t=='b'?`<a class="cov${cf?' i':''}" href="${esc(p.u)}" aria-label="${esc(jn)}">${cf?`<img src="${cf}" alt="" loading="lazy" onerror="this.parentNode.textContent=this.parentNode.getAttribute('aria-label')">`:esc(jn)}</a>`:'';
   const met=(p.t=='j'?`<span class="bd">Impact factor ${esc(p.f)}</span>`:'')+(p.t!='r'&&(p.t=='j'||p.c)?`<span class="bd">${esc(p.c)} citation${p.c==1?'':'s'}</span>`:'');
-  return hd+`<li class="pub"><div><h3>${ti}</h3><p class="au">${esc(p.au).replace('P. Shabani','<b>P. Shabani</b>')}</p><p class="ve">${esc(p.ve)}</p><div class="badges">${pubLogo(p)}<span class="bd">${p.y}</span><span class="bd">${lab}</span>${met}${p.n?`<span class="bd">${esc(p.n)}</span>`:''}${p.aw?`<span class="bd awd">${esc(p.aw)}</span>`:''}</div></div>${cov}</li>`}).join(''):'<li class="none">No publications match that search.</li>';
+  return hd+`<li class="pub"><div><h3>${ti}</h3><p class="au">${esc(p.au).replace('P. Shabani','<b>P. Shabani</b>')}</p><p class="ve">${esc(p.ve)}</p><div class="badges">${pubLogo(p)}<span class="bd">${p.y}</span><span class="bd">${lab}</span>${met}${dl(p)}${p.n?`<span class="bd">${esc(p.n)}</span>`:''}${p.aw?`<span class="bd awd">${esc(p.aw)}</span>`:''}</div></div>${cov}</li>`}).join(''):'<li class="none">No publications match that search.</li>';
 }
 document.querySelectorAll('#types button').forEach(b=>b.addEventListener('click',()=>{t=b.dataset.t;document.querySelectorAll('#types button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 $('q').addEventListener('input',draw);$('sort').addEventListener('change',draw);
