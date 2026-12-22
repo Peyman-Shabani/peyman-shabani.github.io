@@ -249,7 +249,9 @@ select,#q{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border:1px s
 .au{color:var(--mute);font-size:15px;margin:6px 0 0}.au b{color:var(--ink);font-weight:600}
 .ve{font-size:15px;margin:2px 0 0}
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.pl{display:inline-flex;align-items:center;height:28px;padding:3px 11px;border-radius:99px;background:var(--panel)}.pl img{display:block;width:auto;height:16px}.pl-elsevier img{height:22px}.pl-mdpi img{height:16px}.pl-wiley img{height:11px}.pl-springer img{height:15px}
+.pl{display:inline-flex;align-items:center;height:28px;padding:3px 11px;border-radius:99px;background:var(--panel)}.pl img{display:block;width:auto;height:16px}.pl-elsevier img{height:22px}.pl-mdpi img{height:16px}.pl-wiley img{height:11px}.pl-springer img{height:15px}.pl-carleton img{height:18px;filter:none!important}
+:root[data-theme=dark] .pl-carleton{background:#f6f5f0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pl-carleton{background:#f6f5f0}}
 :root[data-theme=dark] .pl img{filter:invert(1) hue-rotate(180deg)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pl img{filter:invert(1) hue-rotate(180deg)}}
 .badges{align-items:center}
@@ -414,8 +416,8 @@ const P=[
 
 // Publisher logos shown before the year (images/publishers/<name>.png)
 const PUBS={elsevier:['International Journal of Fatigue','Composites Part B: Engineering','Composite Structures','Aerospace Science and Technology','Engineering Failure Analysis','Progress in Materials Science'],mdpi:['Applied Sciences'],wiley:['Polymers for Advanced Technologies']};
-const PUBNAME={elsevier:'Elsevier',mdpi:'MDPI',wiley:'Wiley',springer:'Springer'};
-const pubLogo=p=>{let k=p.t=='b'?'springer':Object.keys(PUBS).find(k=>PUBS[k].some(j=>p.ve.startsWith(j)));return k?`<span class="pl pl-${k}"><img src="images/publishers/${k=='elsevier'?'elsevier-h':k}.png" alt="${PUBNAME[k]}" title="${PUBNAME[k]}" loading="lazy"></span>`:''};
+const PUBNAME={elsevier:'Elsevier',mdpi:'MDPI',wiley:'Wiley',springer:'Springer',carleton:'Carleton University'};
+const pubLogo=p=>{let k=p.t=='b'?'springer':p.t=='t'?'carleton':Object.keys(PUBS).find(k=>PUBS[k].some(j=>p.ve.startsWith(j)));return k?`<span class="pl pl-${k}"><img src="images/publishers/${k=='elsevier'?'elsevier-h':k}.png" alt="${PUBNAME[k]}" title="${PUBNAME[k]}" loading="lazy"></span>`:''};
 // Open-access downloads (checked against OpenAlex, Dec 2026). Key: part of the paper's link; value: free copy
 const OA={'j.ijfatigue.2026.109531':'https://doi.org/10.1016/j.ijfatigue.2026.109531','j.compositesb.2025.112575':'https://doi.org/10.1016/j.compositesb.2025.112575','j.compstruct.2024.118615':'https://doi.org/10.1016/j.compstruct.2024.118615','j.ast.2024.109554':'https://doi.org/10.1016/j.ast.2024.109554','j.compstruct.2024.118143':'https://doi.org/10.1016/j.compstruct.2024.118143','app11219955':'https://www.mdpi.com/2076-3417/11/21/9955/pdf','scholaris.ca':'https://carleton.scholaris.ca/items/c1fe5057-48ea-4664-b6cb-ccbe896a787f'};
 const dl=p=>{const k=Object.keys(OA).find(k=>(p.u||'').includes(k));const u=k?OA[k]:(p.t=='c'&&/\.pdf$|icaf\.aero/i.test(p.u||'')?p.u:'');return u?`<a class="bd dlb" href="${esc(u)}" aria-label="Download the full text (free)">↓ Download</a>`:''};
