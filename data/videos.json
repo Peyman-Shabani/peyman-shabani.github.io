@@ -1,7 +1,13 @@
 {
  "channel": "UCWmJpiDR4WdlNim0WPIBb4g",
- "updated": "2026-12-24T10:23:58.036231Z",
+ "updated": "2026-12-24T16:36:55.559159Z",
  "videos": [
+  {
+   "id": "75Pf4MgWca4",
+   "title": "Bayes' Rule, Explained Simply (Part 1)",
+   "published": "2026-12-24T15:30:18+00:00",
+   "short": true
+  },
   {
    "id": "eQiSoi59N2Q",
    "title": "Physics + AI: Learn Only the Missing Part",
@@ -84,12 +90,6 @@
    "id": "sOdlUJn4kBM",
    "title": "Hyperparameter Optimization: Optuna Automatic Tuning",
    "published": "2026-12-08T21:30:10+00:00",
-   "short": true
-  },
-  {
-   "id": "6Ixj-A6xsSY",
-   "title": "Hyperparameter Optimization: Grid, Random, and Smart Search",
-   "published": "2026-12-07T18:40:46+00:00",
    "short": true
   }
  ]
