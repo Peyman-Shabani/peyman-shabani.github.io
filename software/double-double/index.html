@@ -67,6 +67,10 @@ dialog#theory::backdrop{background:rgba(11,20,51,.45)}
     <p><strong>Reference:</strong></p>
     <div class="cite"><strong>Shabani P, Li L, Laliberte J.</strong> Low-velocity impact (LVI) and compression after impact (CAI) of Double-Double composite laminates. <em>Composite Structures</em> 351 (2025) 118615. <a href="https://doi.org/10.1016/j.compstruct.2024.118615">doi.org/10.1016/j.compstruct.2024.118615</a></div>
 
+    <h3 id="th-dd">Double-Double laminates</h3>
+    <p>Conventional quadriaxial (QUAD) laminates, made of 0°, ±45° and 90° plies, have been used in composite structures since the 1960s. Their stacking sequence can be tailored to a load case, but layup rules (mid-plane symmetry, at least 10% of each angle, no more than 4 plies of the same angle in a group) and the huge number of possible sequences make them hard to optimize, so designers often fall back on quasi-isotropic layups.</p>
+    <p>Double-Double (DD), introduced by Tsai, replaces this with a repeated 4-ply building block of [±φ/±ψ]. Design then reduces from millions of stacking choices to picking the two angles φ and ψ and the number of block repetitions, which simplifies both design and manufacturing.</p>
+
     <h3 id="th-ply">1. Ply stiffness</h3>
     <p>For a laminate, the in-plane forces N and moments M relate to the mid-plane strains ε⁰ and curvatures κ through the ABD matrix (i, j = 1, 2, 6):</p>
     <div class="eq" data-n="1">\begin{Bmatrix}N_1\\N_2\\N_6\\M_1\\M_2\\M_6\end{Bmatrix}=\begin{bmatrix}A_{11}&A_{12}&A_{16}&B_{11}&B_{12}&B_{16}\\A_{21}&A_{22}&A_{26}&B_{21}&B_{22}&B_{26}\\A_{61}&A_{62}&A_{66}&B_{61}&B_{62}&B_{66}\\B_{11}&B_{12}&B_{16}&D_{11}&D_{12}&D_{16}\\B_{21}&B_{22}&B_{26}&D_{21}&D_{22}&D_{26}\\B_{61}&B_{62}&B_{66}&D_{61}&D_{62}&D_{66}\end{bmatrix}\begin{Bmatrix}\varepsilon^0_1\\\varepsilon^0_2\\\varepsilon^0_6\\\kappa_1\\\kappa_2\\\kappa_6\end{Bmatrix}</div>
