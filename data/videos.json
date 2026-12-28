@@ -1,7 +1,19 @@
 {
  "channel": "UCWmJpiDR4WdlNim0WPIBb4g",
- "updated": "2026-12-28T11:30:34.064827Z",
+ "updated": "2026-12-28T20:08:07.564814Z",
  "videos": [
+  {
+   "id": "YagYaFFAWeg",
+   "title": "Batch and Layer Normalization",
+   "published": "2026-12-28T14:28:09+00:00",
+   "short": true
+  },
+  {
+   "id": "LGP1lVD3YYU",
+   "title": "Batch and Layer Normalization in PyTorch, Explained with Full Code",
+   "published": "2026-12-28T14:25:11+00:00",
+   "short": false
+  },
   {
    "id": "FUfAaXXXcSo",
    "title": "Bayesian Learning, Explained Simply (Part 2)",
@@ -78,18 +90,6 @@
    "id": "Yt8tgcytiY4",
    "title": "How a Graph Neural Network Learns from Connections",
    "published": "2026-12-11T20:00:30+00:00",
-   "short": true
-  },
-  {
-   "id": "jBhx_g_pxzM",
-   "title": "Transfer Learning Explained",
-   "published": "2026-12-10T20:15:09+00:00",
-   "short": true
-  },
-  {
-   "id": "ivhOoIdftJ4",
-   "title": "Physics-Informed Neural Networks (PINNs)",
-   "published": "2026-12-09T21:00:08+00:00",
    "short": true
   }
  ]
